@@ -117,6 +117,7 @@
   main{max-width:1080px;margin:0 auto;padding:0 24px;}
 
   .room-picker{margin-bottom:22px; position:relative;}
+  .room-picker-row{display:flex; flex-wrap:wrap; align-items:center; gap:10px;}
   .room-picker-btn{
     font-family:'Fraunces',serif;
     font-weight:700;
@@ -146,6 +147,26 @@
   }
   .room-picker-btn svg{width:18px;height:18px;transition:transform .2s ease;}
   .room-picker-btn.open svg{transform:rotate(180deg);}
+
+  .secondary-btn{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.82rem;
+    background:var(--navy);
+    color:var(--paper);
+    border:none;
+    padding:11px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    box-shadow:0 4px 0 #12233a, 0 6px 10px rgba(0,0,0,0.25);
+    transition:transform .12s ease;
+  }
+  .secondary-btn:hover{transform:translateY(-2px);}
+  .secondary-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #12233a, 0 3px 6px rgba(0,0,0,0.25);}
+  .secondary-btn:focus-visible{outline:3px solid var(--orange-light); outline-offset:2px;}
 
   .room-grid{
     margin-top:14px;
@@ -190,6 +211,64 @@
   }
   .room-group-label:first-child{margin-top:0;}
 
+  /* ---- busca de professor ---- */
+  .teacher-search-card{
+    background:var(--paper);
+    border-radius:8px;
+    padding:18px 20px 20px;
+    margin-bottom:26px;
+    box-shadow:0 10px 22px rgba(0,0,0,0.3), 0 2px 0 rgba(0,0,0,0.15);
+  }
+  .teacher-search-card label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:1.02rem;
+    margin-bottom:10px;
+  }
+  .teacher-search-wrap{position:relative;}
+  .teacher-search-wrap svg{
+    position:absolute; left:10px; top:50%; transform:translateY(-50%);
+    width:16px; height:16px; color:var(--ink-soft); pointer-events:none;
+  }
+  #teacherSearch{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:0.92rem;
+    padding:11px 12px 11px 32px;
+    border-radius:8px;
+    border:2px solid var(--cork-dark);
+    background:#fff;
+    color:var(--ink);
+  }
+  #teacherSearch:focus-visible{outline:3px solid var(--navy); outline-offset:1px;}
+  #teacherResults{margin-top:4px; display:none;}
+  #teacherResults.show{display:block; margin-top:12px;}
+  .teacher-result{
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid rgba(138,98,57,0.3);
+    margin-top:8px;
+    cursor:pointer;
+    background:#fffdf6;
+    transition:background .15s ease;
+  }
+  .teacher-result:hover{background:var(--paper-dim);}
+  .teacher-result strong{
+    display:block;
+    font-family:'Fraunces',serif;
+    color:var(--navy);
+    font-size:0.95rem;
+    margin-bottom:3px;
+  }
+  .teacher-result .t-now{color:var(--red-live); font-weight:700; font-size:0.85rem;}
+  .teacher-result .t-next{color:var(--ink-soft); font-size:0.85rem;}
+  .teacher-result .t-none{color:var(--ink-soft); font-size:0.85rem; font-style:italic;}
+  .teacher-no-match{color:var(--ink-soft); font-size:0.86rem; margin:8px 0 0;}
+
   .status-card{
     position:relative;
     background:var(--paper);
@@ -199,6 +278,8 @@
     margin-bottom:26px;
     transform:rotate(-0.4deg);
     background-image:repeating-linear-gradient(180deg, transparent 0 34px, rgba(30,51,80,0.06) 34px 35px);
+    border-left:6px solid transparent;
+    transition:border-left-color .3s ease;
   }
   .pushpin{
     position:absolute;
@@ -262,8 +343,9 @@
     margin-top:18px;
     background:var(--navy);
     border-radius:10px;
-    padding:14px 18px;
+    padding:14px 18px 16px;
     display:flex;
+    flex-wrap:wrap;
     align-items:center;
     gap:16px;
     color:var(--paper);
@@ -276,6 +358,37 @@
     min-width:90px;
   }
   .countdown-label{font-size:0.85rem; opacity:0.9; line-height:1.3;}
+  .countdown-progress-wrap{
+    flex-basis:100%;
+    margin-top:2px;
+  }
+  .countdown-progress-track{
+    height:6px;
+    width:100%;
+    background:rgba(255,255,255,0.14);
+    border-radius:99px;
+    overflow:hidden;
+  }
+  .countdown-progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--orange), var(--orange-light));
+    border-radius:99px;
+    transition:width 1s linear;
+  }
+  .upnext-row{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px dashed rgba(138,98,57,0.35);
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .upnext-row strong{color:var(--navy); font-weight:700;}
+  .upnext-row.is-hidden{display:none;}
 
   .section-title{
     font-family:'Fraunces',serif;
@@ -296,6 +409,13 @@
     overflow-x:auto;
   }
   table{width:100%; border-collapse:collapse; min-width:520px;}
+  caption{
+    text-align:left;
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    padding:8px 12px 2px;
+    font-weight:600;
+  }
   thead th{
     text-align:left;
     font-size:0.72rem;
@@ -322,6 +442,13 @@
   }
   tbody tr.is-empty td{
     color:#a6987f;
+  }
+  .subject-dot{
+    display:inline-block;
+    width:8px;height:8px;
+    border-radius:50%;
+    margin-right:7px;
+    flex-shrink:0;
   }
   .now-tag{
     display:inline-block;
@@ -392,11 +519,90 @@
     padding:0 20px;
   }
   footer{text-align:center; padding:30px 20px 10px;}
+
+  /* ---- room search ---- */
+  .room-search-wrap{
+    grid-column:1/-1;
+    position:relative;
+    margin-bottom:4px;
+  }
+  .room-search-wrap svg{
+    position:absolute; left:10px; top:50%; transform:translateY(-50%);
+    width:16px; height:16px; color:var(--ink-soft); pointer-events:none;
+  }
+  #roomSearch{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:0.88rem;
+    padding:9px 12px 9px 32px;
+    border-radius:8px;
+    border:2px solid var(--cork-dark);
+    background:#fff;
+    color:var(--ink);
+  }
+  #roomSearch:focus-visible{outline:3px solid var(--navy); outline-offset:1px;}
+  .room-no-results{
+    grid-column:1/-1;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    padding:10px 4px;
+    display:none;
+  }
+  .room-no-results.show{display:block;}
+
+  .visually-hidden{
+    position:absolute !important;
+    width:1px;height:1px;
+    padding:0;margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;border:0;
+  }
+
+  /* ---- modo painel (TV / rotação automática) ---- */
+  .tv-exit-btn{
+    display:none;
+    position:fixed;
+    top:16px; right:16px;
+    z-index:50;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.8rem;
+    background:var(--navy);
+    color:var(--paper);
+    border:none;
+    padding:10px 16px;
+    border-radius:20px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.35);
+  }
+  body.tv-mode .tv-exit-btn{display:block;}
+  body.tv-mode header{padding-top:18px;}
+  body.tv-mode .room-picker,
+  body.tv-mode .teacher-search-card,
+  body.tv-mode #notesSection,
+  body.tv-mode .disclaimer,
+  body.tv-mode .day-tabs{
+    display:none !important;
+  }
+  body.tv-mode .status-subject{font-size:clamp(2rem,5.5vw,3.6rem);}
+  body.tv-mode .status-card{transform:none;}
+  body.tv-mode main{max-width:1280px;}
+
+  @media print{
+    body{background:#fff !important; padding-bottom:0;}
+    .wood-strip, header, .room-picker, .teacher-search-card, .day-tabs,
+    .notes-grid, .disclaimer, footer, .countdown-box, .tv-exit-btn{display:none !important;}
+    h2.section-title{color:var(--navy); text-shadow:none;}
+    .status-card{box-shadow:none; transform:none; border:1px solid #ccc;}
+    .schedule-sheet{box-shadow:none; border:1px solid #ccc;}
+  }
 </style>
 </head>
 <body>
 
 <div class="wood-strip"></div>
+<button class="tv-exit-btn" id="tvExitBtn" type="button">✕ Sair do Modo Painel</button>
 
 <header>
   <div class="brand">
@@ -417,18 +623,43 @@
 <main>
 
   <div class="room-picker">
-    <button class="room-picker-btn" id="roomPickerBtn" aria-expanded="false" aria-controls="roomGrid">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-      Escolher turma / sala:
-      <span class="current-room" id="currentRoomLabel">—</span>
-    </button>
-    <div class="room-grid" id="roomGrid"></div>
+    <div class="room-picker-row">
+      <button class="room-picker-btn" id="roomPickerBtn" aria-expanded="false" aria-controls="roomGrid">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        Escolher turma / sala:
+        <span class="current-room" id="currentRoomLabel">—</span>
+      </button>
+      <button class="secondary-btn" id="tvModeBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Modo Painel (rotação automática)
+      </button>
+    </div>
+    <div class="room-grid" id="roomGrid">
+      <div class="room-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <label for="roomSearch" class="visually-hidden">Buscar turma</label>
+        <input type="text" id="roomSearch" placeholder="Buscar turma... (ex: 8º, EM, 3ª Série)" autocomplete="off">
+      </div>
+      <div id="roomGridBody" style="display:contents;"></div>
+      <p class="room-no-results" id="roomNoResults">Nenhuma turma encontrada com esse termo.</p>
+    </div>
+  </div>
+
+  <div class="teacher-search-card">
+    <label for="teacherSearch">🔎 Onde está o(a) professor(a) agora?</label>
+    <div class="teacher-search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="teacherSearch" placeholder="Digite o nome do(a) professor(a)..." autocomplete="off">
+    </div>
+    <div id="teacherResults"></div>
   </div>
 
   <section class="status-card" id="statusCard">
     <div class="pushpin"></div>
-    <div class="status-eyebrow"><span class="live-dot" id="liveDot"></span> <span id="statusEyebrow">Agora</span></div>
-    <p class="status-subject" id="statusSubject">Carregando horário…</p>
+    <div aria-live="polite" role="status">
+      <div class="status-eyebrow"><span class="live-dot" id="liveDot"></span> <span id="statusEyebrow">Agora</span></div>
+      <p class="status-subject" id="statusSubject">Carregando horário…</p>
+    </div>
     <div class="status-meta">
       <div class="meta-item">
         <div class="meta-label">Professor(a)</div>
@@ -446,22 +677,33 @@
     <div class="countdown-box">
       <div class="countdown-num" id="countdownNum">--:--</div>
       <div class="countdown-label" id="countdownLabel">calculando tempo restante…</div>
+      <div class="countdown-progress-wrap">
+        <div class="countdown-progress-track">
+          <div class="countdown-progress-fill" id="countdownProgress"></div>
+        </div>
+      </div>
+    </div>
+    <div class="upnext-row is-hidden" id="upNextRow">
+      <span>Em seguida:</span> <strong id="upNextSubject">—</strong> <span id="upNextTime"></span>
     </div>
   </section>
 
   <h2 class="section-title">📋 Grade do dia</h2>
-  <div class="day-tabs" id="dayTabs"></div>
+  <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Selecionar dia da semana"></div>
   <div class="schedule-sheet">
     <table>
+      <caption id="scheduleCaption" class="visually-hidden">Horário</caption>
       <thead>
-        <tr><th>Horário</th><th>Aula</th><th>Professor(a)</th></tr>
+        <tr><th scope="col">Horário</th><th scope="col">Aula</th><th scope="col">Professor(a)</th></tr>
       </thead>
       <tbody id="scheduleBody"></tbody>
     </table>
   </div>
 
-  <h2 class="section-title">📌 Mural de avisos</h2>
-  <div class="notes-grid" id="notesGrid"></div>
+  <div id="notesSection">
+    <h2 class="section-title">📌 Mural de avisos</h2>
+    <div class="notes-grid" id="notesGrid"></div>
+  </div>
 
   <p class="disclaimer">
     Este site ainda está em andamento — não temos todos os horários colocados ainda, estou fazendo aos poucos, agradeço a compreensão. Quem fez esse site foi um aluno, que não tem acesso a algumas informações. Desculpe qualquer erro ou falta de dados. Horário de referência: fuso do dispositivo.
@@ -583,6 +825,7 @@ const dayLabels = {seg:"Segunda",ter:"Terça",qua:"Quarta",qui:"Quinta",sex:"Sex
 const roomKeys = Object.keys(schedules);
 let currentRoom = "6A";
 let currentDayTab = null;
+let roomFilter = "";
 
 // ===================== HELPERS =====================
 function toMin(t){ const [h,m]=t.split(":").map(Number); return h*60+m; }
@@ -592,6 +835,50 @@ function fmtMin(totalMin){
 }
 function jsDayToKey(jsDay){
   return {1:"seg",2:"ter",3:"qua",4:"qui",5:"sex"}[jsDay] || null;
+}
+function normalize(str){
+  return (str||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+function getNextSchoolDayKey(fromDayKey){
+  const idx = dayOrder.indexOf(fromDayKey);
+  if(idx === -1 || idx === dayOrder.length-1) return dayOrder[0];
+  return dayOrder[idx+1];
+}
+
+// ===================== CORES POR DISCIPLINA =====================
+const subjectPalette = ["#c0433a","#4f7942","#2c4a72","#e2762f","#8a6239","#6e4d2b","#9c6b98","#1e3350","#b8895c","#5b8a8a"];
+const subjectColorCache = {};
+function colorForSubject(subject){
+  if(subjectColorCache[subject]) return subjectColorCache[subject];
+  let hash = 0;
+  for(let i=0;i<subject.length;i++){ hash = subject.charCodeAt(i) + ((hash<<5)-hash); }
+  const color = subjectPalette[Math.abs(hash) % subjectPalette.length];
+  subjectColorCache[subject] = color;
+  return color;
+}
+
+// ===================== ÍNDICE DE PROFESSORES =====================
+const teacherIndex = [];
+Object.keys(schedules).forEach(roomKey=>{
+  const sc = schedules[roomKey];
+  dayOrder.forEach(day=>{
+    (sc.days[day]||[]).forEach(r=>{
+      if(r[2]==="Intervalo" || r[2]==="Sem aula registrada") return;
+      const teachers = (r[3]||"").split("/").map(t=>t.trim()).filter(Boolean);
+      teachers.forEach(t=>{
+        teacherIndex.push({roomKey, label:sc.label, day, start:r[0], end:r[1], subject:r[2], teacher:t});
+      });
+    });
+  });
+});
+function findTeacherNext(entries, fromDay){
+  let day = fromDay;
+  for(let i=0;i<6;i++){
+    const todays = entries.filter(e=>e.day===day).sort((a,b)=>toMin(a.start)-toMin(b.start));
+    if(todays.length) return todays[0];
+    day = getNextSchoolDayKey(day);
+  }
+  return null;
 }
 
 // ===================== RELÓGIO =====================
@@ -603,6 +890,21 @@ function updateClock(){
   document.getElementById("clockTime").textContent = `${hh}:${mm}:${ss}`;
   const dateStr = now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   document.getElementById("clockDate").textContent = dateStr;
+}
+
+// ===================== PRÓXIMA AULA (para fim de semana / fim do dia) =====================
+function getFirstClassOfDay(dayKey){
+  const rows = (schedules[currentRoom] && schedules[currentRoom].days[dayKey]) || [];
+  return rows.find(r => r[2] !== "Intervalo" && r[2] !== "Sem aula registrada") || null;
+}
+function findNextClassPreview(startDayKey){
+  let dayKey = startDayKey;
+  for(let i=0;i<6;i++){
+    const first = getFirstClassOfDay(dayKey);
+    if(first) return {day:dayKey, row:first};
+    dayKey = getNextSchoolDayKey(dayKey);
+  }
+  return null;
 }
 
 // ===================== STATUS / CONTAGEM =====================
@@ -618,24 +920,41 @@ function updateStatus(){
   const timeEl = document.getElementById("statusTime");
   const countdownNum = document.getElementById("countdownNum");
   const countdownLabel = document.getElementById("countdownLabel");
+  const countdownProgress = document.getElementById("countdownProgress");
   const liveDot = document.getElementById("liveDot");
+  const upNextRow = document.getElementById("upNextRow");
+  const upNextSubject = document.getElementById("upNextSubject");
+  const upNextTime = document.getElementById("upNextTime");
+  const statusCard = document.getElementById("statusCard");
 
   roomEl.textContent = sched.label;
+  upNextRow.classList.add("is-hidden");
+  statusCard.style.borderLeftColor = "transparent";
 
   if(!jsToday){
+    const preview = findNextClassPreview("seg");
     eyebrow.textContent = "Fim de semana";
     subjectEl.textContent = "Não há aulas hoje 🌤️";
     teacherEl.textContent = "—";
     timeEl.textContent = "—";
     countdownNum.textContent = "--:--";
-    countdownLabel.textContent = "As aulas recomeçam na segunda-feira.";
+    countdownProgress.style.width = "0%";
     liveDot.style.background = "#8a8a8a";
+    if(preview){
+      countdownLabel.textContent = `As aulas recomeçam ${dayLabels[preview.day]}-feira`;
+      upNextSubject.textContent = preview.row[2];
+      upNextTime.textContent = `(${dayLabels[preview.day]}-feira, ${preview.row[0]} – ${preview.row[1]}${preview.row[3] ? " · "+preview.row[3] : ""})`;
+      upNextRow.classList.remove("is-hidden");
+    } else {
+      countdownLabel.textContent = "As aulas recomeçam na segunda-feira.";
+    }
   } else {
     const rows = sched.days[jsToday];
-    let current = null, next = null;
-    for(const r of rows){
+    let current = null, next = null, currentIdx = -1;
+    for(let i=0;i<rows.length;i++){
+      const r = rows[i];
       const s = toMin(r[0]), e = toMin(r[1]);
-      if(nowMin >= s && nowMin < e){ current = r; }
+      if(nowMin >= s && nowMin < e){ current = r; currentIdx = i; }
       if(s > nowMin && !next){ next = r; }
     }
 
@@ -647,12 +966,24 @@ function updateStatus(){
       subjectEl.textContent = isInterval ? "🔔 Intervalo" : current[2];
       teacherEl.textContent = current[3] || "—";
       timeEl.textContent = `${current[0]} – ${current[1]}`;
+      if(!isInterval && !isEmpty){ statusCard.style.borderLeftColor = colorForSubject(current[2]); }
 
-      const minsLeft = Math.ceil(toMin(current[1]) - nowMin);
+      const s = toMin(current[0]), e = toMin(current[1]);
+      const minsLeft = Math.ceil(e - nowMin);
       countdownNum.textContent = fmtMin(Math.max(minsLeft,0));
       countdownLabel.textContent = isInterval
         ? "faltam para o intervalo terminar"
         : (isEmpty ? "faltam para o fim deste período" : "faltam para o fim da aula");
+      const pct = Math.min(100, Math.max(0, ((nowMin - s) / (e - s)) * 100));
+      countdownProgress.style.width = pct.toFixed(1) + "%";
+
+      const upcoming = rows[currentIdx + 1];
+      if(upcoming){
+        const upIsInterval = upcoming[2] === "Intervalo";
+        upNextSubject.textContent = upIsInterval ? "Intervalo" : upcoming[2];
+        upNextTime.textContent = `(${upcoming[0]} – ${upcoming[1]})`;
+        upNextRow.classList.remove("is-hidden");
+      }
     } else if(next){
       eyebrow.textContent = "Aguardando início";
       liveDot.style.background = "#8a8a8a";
@@ -663,14 +994,24 @@ function updateStatus(){
       const minsLeft = Math.ceil(toMin(next[0]) - nowMin);
       countdownNum.textContent = fmtMin(Math.max(minsLeft,0));
       countdownLabel.textContent = "faltam para começar";
+      countdownProgress.style.width = "0%";
     } else {
+      const preview = findNextClassPreview(getNextSchoolDayKey(jsToday));
       eyebrow.textContent = "Fora do horário letivo";
       liveDot.style.background = "#8a8a8a";
       subjectEl.textContent = "As aulas de hoje já terminaram ✅";
       teacherEl.textContent = "—";
       timeEl.textContent = "—";
       countdownNum.textContent = "--:--";
-      countdownLabel.textContent = "Até amanhã!";
+      countdownProgress.style.width = "0%";
+      if(preview){
+        countdownLabel.textContent = "Até a próxima aula";
+        upNextSubject.textContent = preview.row[2];
+        upNextTime.textContent = `(${dayLabels[preview.day]}-feira, ${preview.row[0]} – ${preview.row[1]}${preview.row[3] ? " · "+preview.row[3] : ""})`;
+        upNextRow.classList.remove("is-hidden");
+      } else {
+        countdownLabel.textContent = "Até amanhã!";
+      }
     }
   }
 
@@ -685,6 +1026,7 @@ function renderTable(dayKey, nowMin, jsToday){
   const rows = sched.days[dayKey] || [];
   const tbody = document.getElementById("scheduleBody");
   tbody.innerHTML = "";
+  document.getElementById("scheduleCaption").textContent = `Horário de ${sched.label} — ${dayLabels[dayKey]}`;
   if(rows.length === 0){
     const tr = document.createElement("tr");
     tr.innerHTML = `<td colspan="3">Nenhum horário cadastrado para este dia ainda.</td>`;
@@ -701,7 +1043,15 @@ function renderTable(dayKey, nowMin, jsToday){
     const tdHora = document.createElement("td");
     tdHora.textContent = `${r[0]} – ${r[1]}`;
     const tdAula = document.createElement("td");
-    tdAula.textContent = r[2];
+    tdAula.style.display = "flex";
+    tdAula.style.alignItems = "center";
+    if(!isInterval && !isEmpty){
+      const dot = document.createElement("span");
+      dot.className = "subject-dot";
+      dot.style.background = colorForSubject(r[2]);
+      tdAula.appendChild(dot);
+    }
+    tdAula.appendChild(document.createTextNode(r[2]));
     if(isNow){
       const tag = document.createElement("span");
       tag.className = "now-tag";
@@ -726,15 +1076,25 @@ function renderDayTabs(jsToday, activeDay){
     btn.type = "button";
     btn.className = "day-tab" + (activeDay===d ? " active" : "");
     btn.textContent = dayLabels[d] + (jsToday===d ? " (hoje)" : "");
-    btn.setAttribute("aria-pressed", activeDay===d ? "true" : "false");
+    btn.setAttribute("role","tab");
+    btn.setAttribute("aria-selected", activeDay===d ? "true" : "false");
     btn.onclick = ()=>{ currentDayTab = d; updateStatus(); };
     wrap.appendChild(btn);
   });
 }
 
 // ===================== SELETOR DE SALA =====================
+function selectRoom(key){
+  currentRoom = key;
+  document.getElementById("currentRoomLabel").textContent = schedules[key].label;
+  renderRoomGrid();
+  currentDayTab = null;
+  updateStatus();
+  closeRoomGrid();
+}
+
 function renderRoomGrid(){
-  const grid = document.getElementById("roomGrid");
+  const grid = document.getElementById("roomGridBody");
   grid.innerHTML = "";
   const groups = {};
   roomKeys.forEach(k=>{
@@ -742,33 +1102,35 @@ function renderRoomGrid(){
     if(!groups[g]) groups[g] = [];
     groups[g].push(k);
   });
+  const term = normalize(roomFilter);
+  let anyVisible = false;
   Object.keys(groups).forEach(g=>{
+    const visibleKeys = groups[g].filter(k => !term || normalize(schedules[k].label).includes(term));
+    if(visibleKeys.length === 0) return;
+    anyVisible = true;
     const label = document.createElement("div");
     label.className = "room-group-label";
     label.textContent = g;
     grid.appendChild(label);
-    groups[g].forEach(k=>{
+    visibleKeys.forEach(k=>{
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "room-chip" + (k===currentRoom ? " active" : "");
       chip.textContent = schedules[k].label;
-      chip.onclick = ()=>{
-        currentRoom = k;
-        document.getElementById("currentRoomLabel").textContent = schedules[k].label;
-        renderRoomGrid();
-        currentDayTab = null;
-        updateStatus();
-        closeRoomGrid();
-      };
+      chip.setAttribute("aria-pressed", k===currentRoom ? "true" : "false");
+      chip.onclick = ()=> selectRoom(k);
       grid.appendChild(chip);
     });
   });
+  document.getElementById("roomNoResults").classList.toggle("show", !anyVisible);
 }
 
 function openRoomGrid(){
   document.getElementById("roomGrid").classList.add("show");
   document.getElementById("roomPickerBtn").classList.add("open");
   document.getElementById("roomPickerBtn").setAttribute("aria-expanded","true");
+  const search = document.getElementById("roomSearch");
+  setTimeout(()=>search.focus(), 50);
 }
 function closeRoomGrid(){
   document.getElementById("roomGrid").classList.remove("show");
@@ -786,8 +1148,113 @@ document.addEventListener("click", (ev)=>{
   if(picker && !picker.contains(ev.target)){ closeRoomGrid(); }
 });
 document.addEventListener("keydown", (ev)=>{
-  if(ev.key === "Escape"){ closeRoomGrid(); }
+  if(ev.key === "Escape"){ closeRoomGrid(); if(tvMode){ exitTvMode(); } }
 });
+document.getElementById("roomSearch").addEventListener("input", (ev)=>{
+  roomFilter = ev.target.value;
+  renderRoomGrid();
+});
+document.getElementById("roomSearch").addEventListener("click", (ev)=> ev.stopPropagation());
+
+// ===================== BUSCA DE PROFESSOR =====================
+document.getElementById("teacherSearch").addEventListener("input", (ev)=>{
+  searchTeacher(ev.target.value);
+});
+function searchTeacher(query){
+  const term = normalize(query.trim());
+  const resultsEl = document.getElementById("teacherResults");
+  resultsEl.innerHTML = "";
+  if(!term){ resultsEl.classList.remove("show"); return; }
+
+  const now = new Date();
+  const nowMin = now.getHours()*60 + now.getMinutes();
+  const jsToday = jsDayToKey(now.getDay());
+
+  const matches = teacherIndex.filter(e => normalize(e.teacher).includes(term));
+  const byTeacher = {};
+  matches.forEach(e=>{ (byTeacher[e.teacher] = byTeacher[e.teacher] || []).push(e); });
+  const names = Object.keys(byTeacher).sort();
+
+  if(names.length === 0){
+    resultsEl.innerHTML = '<p class="teacher-no-match">Nenhum(a) professor(a) encontrado(a) com esse nome.</p>';
+    resultsEl.classList.add("show");
+    return;
+  }
+
+  names.forEach(name=>{
+    const entries = byTeacher[name];
+    let statusHtml, jumpTarget = null;
+
+    if(jsToday){
+      const todays = entries.filter(e=>e.day===jsToday).sort((a,b)=>toMin(a.start)-toMin(b.start));
+      const current = todays.find(e=> nowMin >= toMin(e.start) && nowMin < toMin(e.end));
+      const next = todays.find(e=> toMin(e.start) > nowMin);
+      if(current){
+        statusHtml = `<span class="t-now">🔴 Agora: ${current.subject} — ${current.label} (${current.start}–${current.end})</span>`;
+        jumpTarget = current;
+      } else if(next){
+        statusHtml = `<span class="t-next">Próxima aula hoje: ${next.subject} — ${next.label} (${next.start}–${next.end})</span>`;
+        jumpTarget = next;
+      } else {
+        const upcoming = findTeacherNext(entries, getNextSchoolDayKey(jsToday));
+        statusHtml = upcoming
+          ? `<span class="t-next">Próxima aula: ${dayLabels[upcoming.day]}-feira, ${upcoming.subject} — ${upcoming.label} (${upcoming.start}–${upcoming.end})</span>`
+          : '<span class="t-none">Sem mais aulas cadastradas.</span>';
+        jumpTarget = upcoming;
+      }
+    } else {
+      const upcoming = findTeacherNext(entries, "seg");
+      statusHtml = upcoming
+        ? `<span class="t-next">Próxima aula: ${dayLabels[upcoming.day]}-feira, ${upcoming.subject} — ${upcoming.label} (${upcoming.start}–${upcoming.end})</span>`
+        : '<span class="t-none">Sem aulas cadastradas.</span>';
+      jumpTarget = upcoming;
+    }
+
+    const card = document.createElement("div");
+    card.className = "teacher-result";
+    card.innerHTML = `<strong>${name}</strong>${statusHtml}`;
+    if(jumpTarget){
+      card.title = "Clique para ver a grade completa desta turma";
+      card.onclick = ()=>{
+        selectRoom(jumpTarget.roomKey);
+        currentDayTab = jumpTarget.day;
+        updateStatus();
+        document.getElementById("teacherSearch").value = "";
+        resultsEl.classList.remove("show");
+        document.getElementById("statusCard").scrollIntoView({behavior:"smooth", block:"start"});
+      };
+    }
+    resultsEl.appendChild(card);
+  });
+  resultsEl.classList.add("show");
+}
+
+// ===================== MODO PAINEL (TV / rotação automática) =====================
+let tvMode = false;
+let tvInterval = null;
+let tvRoomIdx = 0;
+const TV_ROTATE_MS = 12000;
+
+function enterTvMode(){
+  tvMode = true;
+  document.body.classList.add("tv-mode");
+  tvRoomIdx = roomKeys.indexOf(currentRoom);
+  if(tvRoomIdx === -1) tvRoomIdx = 0;
+  tvInterval = setInterval(()=>{
+    tvRoomIdx = (tvRoomIdx + 1) % roomKeys.length;
+    currentRoom = roomKeys[tvRoomIdx];
+    document.getElementById("currentRoomLabel").textContent = schedules[currentRoom].label;
+    currentDayTab = null;
+    updateStatus();
+  }, TV_ROTATE_MS);
+}
+function exitTvMode(){
+  tvMode = false;
+  document.body.classList.remove("tv-mode");
+  if(tvInterval){ clearInterval(tvInterval); tvInterval = null; }
+}
+document.getElementById("tvModeBtn").addEventListener("click", ()=> enterTvMode());
+document.getElementById("tvExitBtn").addEventListener("click", ()=> exitTvMode());
 
 // ===================== MURAL DE AVISOS =====================
 const notes = [
