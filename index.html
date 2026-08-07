@@ -811,8 +811,8 @@ const schedules = {
          ["13:50","14:40","Biologia Avançada (Itin. Exatas)","Ingrid"],["14:40","15:30","Física","Renata"],I("15:30","15:50"),["15:50","16:40","Arte","Claudio"],LIVRE("16:40","17:30"),LIVRE("17:30","18:20")],
     ter:[["07:30","08:20","História","Cibele"],["08:20","09:10","Matemática Avançada","Augusto"],["09:10","10:00","Matemática Avançada","Augusto"],I("10:00","10:20"),["10:20","11:10","História","Cibele"],["11:10","12:00","Química","Augusto"],["12:00","12:50","Matemática","Roger"],
          LIVRE("13:50","14:40"),LIVRE("14:40","15:30"),I("15:30","15:50"),LIVRE("15:50","16:40"),LIVRE("16:40","17:30"),LIVRE("17:30","18:20")],
-    qua:[["07:30","08:20","Matemática","Roger"],["08:20","09:10","Química","Augusto"],["09:10","10:00","Humanas: Geografia Avançada (Wilson) / Exatas: Química Avançada (Augusto)","Wilson / Augusto"],I("10:00","10:20"),["10:20","11:10","Literatura e Arte","Estrela"],["11:10","12:00","Química","Augusto"],LIVRE("12:00","12:50"),
-         ["13:50","14:40","Filosofia","Leandro"],["14:40","15:30","Matemática","Roger"],I("15:30","15:50"),["15:50","16:40","Matemática","Roger"],["16:40","17:30","P.T.","Estrela"],LIVRE("17:30","18:20")],
+    qua:[["07:30","08:20","Matemática","Roger"],["08:20","09:10","Química","Augusto"],["09:10","10:00","Humanas: Geografia Avançada (Wilson) / Exatas: Química Avançada (Augusto)","Wilson / Augusto"],I("10:00","10:20"),["10:20","11:10","Literatura e Arte","Estrela"],["11:10","12:00","Química","Augusto"],
+         ["13:50","14:40","Filosofia","Leandro"],["14:40","15:30","Matemática","Roger"],I("15:30","15:50"),["15:50","16:40","Matemática","Roger"],["16:40","17:30","P.T.","Estrela"]],
     qui:[["07:30","08:20","História","Cibele"],["08:20","09:10","Ed. Física","Raphael"],["09:10","10:00","Inglês","Priscila"],I("10:00","10:20"),["10:20","11:10","Sociologia","Cibele"],["11:10","12:00","Geografia","Natal"],["12:00","12:50","Geografia","Natal"],
          LIVRE("13:50","14:40"),LIVRE("14:40","15:30"),I("15:30","15:50"),LIVRE("15:50","16:40"),LIVRE("16:40","17:30"),LIVRE("17:30","18:20")],
     sex:[["07:30","08:20","Humanas: Geografia Avançada (Wilson) / Exatas: Biologia Avançada (Ingrid)","Wilson / Ingrid"],["08:20","09:10","Análise Linguística","Marcia Junqueira"],["09:10","10:00","Análise Linguística","Marcia Junqueira"],I("10:00","10:20"),["10:20","11:10","Física","Renata"],["11:10","12:00","Geografia","Natal"],["12:00","12:50","Humanas: História Avançada (Cibele) / Exatas: Física Avançada (Renata)","Cibele / Renata"],
@@ -1304,16 +1304,35 @@ const notes = [
       <tr><td><b>Português (Gabriel)</b></td><td>2ª feira: 1ª Série 14h40–15h30 · 2ª Série 15h30–16h20 · 3ª Série 16h40–17h30</td></tr>
       <tr><td><b>Química (Augusto)</b></td><td>3ª feira: 1ª Série 13h50–14h40 · 2ª Série 15h30–16h20 · 3ª Série 14h50–15h40</td></tr>
       <tr><td><b>Matemática (Roger)</b></td><td>3ª feira: 1ª Série 15h30–16h20 · 2ª Série 14h40–15h20 · 3ª Série 13h50–14h40</td></tr>
-    </table><p style="margin:8px 0 0;font-size:0.75rem;color:var(--ink-soft);">*Português mudou de 3ª para 2ª feira (atualizado no mural).</p>`
+    </table>`
   },
   {
     title:"📝 Provas EM — 3ª Séries (2º Bimestre)",
-    html:`<p>Prova bimestral: 25/05 a 15/06 · Prova Anglo (com Produção de Texto): 01/06 · Horário: 2ª aula (8h20–9h10).</p>
+    html:`<p>Prova Anglo (com Produção de Texto): 01/06 · Horário: 2ª aula (8h20–9h10).</p>
+    <b>Prova Bimestral</b><table>
+      <tr><td>25/05 (2ª)</td><td>Inglês</td></tr>
+      <tr><td>26/05 (3ª)</td><td>Sociologia</td></tr>
+      <tr><td>27/05 (4ª)</td><td>Matemática (manhã) / Literatura (tarde)</td></tr>
+      <tr><td>28/05 (5ª)</td><td>Geografia</td></tr>
+      <tr><td>29/05 (6ª)</td><td>Biologia</td></tr>
+      <tr><td>03/06 (4ª)</td><td>Química (manhã) / Filosofia (tarde)</td></tr>
+      <tr><td>08/06 (2ª)</td><td>História</td></tr>
+      <tr><td>12/06 (6ª)</td><td>Análise Linguística</td></tr>
+      <tr><td>15/06 (2ª)</td><td>Física</td></tr>
+    </table>
+    <b>Provas 2ª Chamada</b><table>
+      <tr><td>15/06 (2ª)</td><td>Produção de Texto / Inglês</td></tr>
+      <tr><td>16/06 (3ª)</td><td>Sociologia / Matemática</td></tr>
+      <tr><td>17/06 (4ª)</td><td>Literatura / Biologia</td></tr>
+      <tr><td>18/06 (5ª)</td><td>Geografia / Química</td></tr>
+      <tr><td>23/06 (3ª)</td><td>História / Física</td></tr>
+      <tr><td>24/06 (4ª)</td><td>Filosofia / Análise Linguística</td></tr>
+    </table>
     <b>Recuperação — 2º Bimestre</b><table>
       <tr><td>03/08 (2ª)</td><td>Produção de Texto / Matemática</td></tr>
       <tr><td>04/08 (3ª)</td><td>Inglês / Filosofia</td></tr>
       <tr><td>05/08 (4ª)</td><td>História / Literatura</td></tr>
-    </table><p style="margin:8px 0 0;font-size:0.75rem;color:var(--ink-soft);">*Mural cortado na foto após 05/08 — confirme datas seguintes na secretaria.</p>`
+    </table>`
   },
 ];
 
