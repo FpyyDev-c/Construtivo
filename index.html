@@ -148,26 +148,6 @@
   .room-picker-btn svg{width:18px;height:18px;transition:transform .2s ease;}
   .room-picker-btn.open svg{transform:rotate(180deg);}
 
-  .secondary-btn{
-    font-family:'Inter',sans-serif;
-    font-weight:600;
-    font-size:0.82rem;
-    background:var(--navy);
-    color:var(--paper);
-    border:none;
-    padding:11px 16px;
-    border-radius:8px;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    box-shadow:0 4px 0 #12233a, 0 6px 10px rgba(0,0,0,0.25);
-    transition:transform .12s ease;
-  }
-  .secondary-btn:hover{transform:translateY(-2px);}
-  .secondary-btn:active{transform:translateY(2px); box-shadow:0 1px 0 #12233a, 0 3px 6px rgba(0,0,0,0.25);}
-  .secondary-btn:focus-visible{outline:3px solid var(--orange-light); outline-offset:2px;}
-
   .room-grid{
     margin-top:14px;
     display:none;
@@ -559,40 +539,10 @@
     white-space:nowrap;border:0;
   }
 
-  /* ---- modo painel (TV / rotação automática) ---- */
-  .tv-exit-btn{
-    display:none;
-    position:fixed;
-    top:16px; right:16px;
-    z-index:50;
-    font-family:'Inter',sans-serif;
-    font-weight:600;
-    font-size:0.8rem;
-    background:var(--navy);
-    color:var(--paper);
-    border:none;
-    padding:10px 16px;
-    border-radius:20px;
-    cursor:pointer;
-    box-shadow:0 4px 10px rgba(0,0,0,0.35);
-  }
-  body.tv-mode .tv-exit-btn{display:block;}
-  body.tv-mode header{padding-top:18px;}
-  body.tv-mode .room-picker,
-  body.tv-mode .teacher-search-card,
-  body.tv-mode #notesSection,
-  body.tv-mode .disclaimer,
-  body.tv-mode .day-tabs{
-    display:none !important;
-  }
-  body.tv-mode .status-subject{font-size:clamp(2rem,5.5vw,3.6rem);}
-  body.tv-mode .status-card{transform:none;}
-  body.tv-mode main{max-width:1280px;}
-
   @media print{
     body{background:#fff !important; padding-bottom:0;}
     .wood-strip, header, .room-picker, .teacher-search-card, .day-tabs,
-    .notes-grid, .disclaimer, footer, .countdown-box, .tv-exit-btn{display:none !important;}
+    .notes-grid, .disclaimer, footer, .countdown-box{display:none !important;}
     h2.section-title{color:var(--navy); text-shadow:none;}
     .status-card{box-shadow:none; transform:none; border:1px solid #ccc;}
     .schedule-sheet{box-shadow:none; border:1px solid #ccc;}
@@ -602,7 +552,6 @@
 <body>
 
 <div class="wood-strip"></div>
-<button class="tv-exit-btn" id="tvExitBtn" type="button">✕ Sair do Modo Painel</button>
 
 <header>
   <div class="brand">
@@ -628,10 +577,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         Escolher turma / sala:
         <span class="current-room" id="currentRoomLabel">—</span>
-      </button>
-      <button class="secondary-btn" id="tvModeBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        Modo Painel (rotação automática)
       </button>
     </div>
     <div class="room-grid" id="roomGrid">
@@ -1148,7 +1093,7 @@ document.addEventListener("click", (ev)=>{
   if(picker && !picker.contains(ev.target)){ closeRoomGrid(); }
 });
 document.addEventListener("keydown", (ev)=>{
-  if(ev.key === "Escape"){ closeRoomGrid(); if(tvMode){ exitTvMode(); } }
+  if(ev.key === "Escape"){ closeRoomGrid(); }
 });
 document.getElementById("roomSearch").addEventListener("input", (ev)=>{
   roomFilter = ev.target.value;
@@ -1228,33 +1173,6 @@ function searchTeacher(query){
   });
   resultsEl.classList.add("show");
 }
-
-// ===================== MODO PAINEL (TV / rotação automática) =====================
-let tvMode = false;
-let tvInterval = null;
-let tvRoomIdx = 0;
-const TV_ROTATE_MS = 12000;
-
-function enterTvMode(){
-  tvMode = true;
-  document.body.classList.add("tv-mode");
-  tvRoomIdx = roomKeys.indexOf(currentRoom);
-  if(tvRoomIdx === -1) tvRoomIdx = 0;
-  tvInterval = setInterval(()=>{
-    tvRoomIdx = (tvRoomIdx + 1) % roomKeys.length;
-    currentRoom = roomKeys[tvRoomIdx];
-    document.getElementById("currentRoomLabel").textContent = schedules[currentRoom].label;
-    currentDayTab = null;
-    updateStatus();
-  }, TV_ROTATE_MS);
-}
-function exitTvMode(){
-  tvMode = false;
-  document.body.classList.remove("tv-mode");
-  if(tvInterval){ clearInterval(tvInterval); tvInterval = null; }
-}
-document.getElementById("tvModeBtn").addEventListener("click", ()=> enterTvMode());
-document.getElementById("tvExitBtn").addEventListener("click", ()=> exitTvMode());
 
 // ===================== MURAL DE AVISOS =====================
 const notes = [
